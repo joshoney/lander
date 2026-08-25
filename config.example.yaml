@@ -1,0 +1,13 @@
+polling_interval_seconds: 60
+repositories:
+  - name: "Crucible"
+    url: "https://github.com/joshoney/Crucible.git"
+    branch: "main"
+    compose_file: "docker-compose.yml"
+    is_self: false
+
+  - name: "lander"
+    url: "https://github.com/joshoney/lander.git"
+    branch: "main"
+    compose_file: "docker-compose.yml"
+    is_self: true

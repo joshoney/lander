@@ -1,0 +1,15 @@
+services:
+  lander:
+    build: .
+    container_name: lander
+    restart: unless-stopped
+    environment:
+      # Pass the host workspace dir into the container so the Python script
+      # knows where the files are located on both the host and the container.
+      - HOST_WORKSPACE_DIR=${HOST_WORKSPACE_DIR:-/opt/lander/workspaces}
+    volumes:
+      - ./data:/app/data
+      # Mount the workspaces directory using the exact same path on host and container.
+      # This completely solves the DooD relative path translation problem.
+      - ${HOST_WORKSPACE_DIR:-/opt/lander/workspaces}:${HOST_WORKSPACE_DIR:-/opt/lander/workspaces}
+      - /var/run/docker.sock:/var/run/docker.sock
